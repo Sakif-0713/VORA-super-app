@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  /* Gen-Z Vibrant Theme (Light & Bold) */
+  --background: rgba(243, 240, 255, 0.95); /* Pale Lavender (Semi-transparent) */
+  --foreground: #0A001F; /* Deep Indigo/Black */
+  
+  --gold: #7000FF;      /* Deep Violet (Brand) */
+  --ember: #FF006E;     /* Neon Pink (Action) */
+  --cyan: #00D1FF;      /* Sky Cyan (Secondary) */
+  --glass: rgba(112, 0, 255, 0.04);
+  --glass-border: rgba(112, 0, 255, 0.1);
+  --text-muted: #5B4B8A;
+}
+
+.dark {
+  /* Ultra-modern dark tech aesthetics */
+  --background: rgba(10, 0, 31, 0.95); /* Deep Indigo (Semi-transparent) */
+  --foreground: #F3F0FF;
+  
+  --gold: #A259FF;      /* Lighter Violet for Dark Mode */
+  --ember: #FF3385;     /* Lighter Pink */
+  --cyan: #33DBFF;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --text-muted: #A196C2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-gold: var(--gold);
+  --color-ember: var(--ember);
+  --color-cyan: var(--cyan);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+  --color-muted: var(--text-muted);
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+@keyframes shimmer {
+  from { background-position: 20px 0; }
+  to { background-position: 0 0; }
+}
