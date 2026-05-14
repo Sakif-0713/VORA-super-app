@@ -105,8 +105,14 @@ export default function OrdersPage() {
 
                   {/* Tracking Progress Column */}
                   <div className="flex-1 p-6 flex flex-col justify-center">
-                    <div className="flex justify-between items-center mb-4">
-                      <h3 className="font-bold text-lg text-foreground">{order.title}</h3>
+                    <div className="flex justify-between items-start mb-4">
+                      <div>
+                        <h3 className="font-bold text-lg text-foreground">{order.title}</h3>
+                        <div className="flex items-center gap-1.5 mt-1 text-gold font-bold text-[10px] uppercase tracking-wider">
+                          <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
+                          Earned {order.reward || 150} VORA PTS
+                        </div>
+                      </div>
                       <div className="px-3 py-1 bg-glass border border-gold/20 rounded-full text-[10px] font-bold text-gold uppercase tracking-widest">
                         {order.status}
                       </div>

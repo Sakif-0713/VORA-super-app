@@ -10,6 +10,7 @@ import { BentoCard } from "@/components/ui/BentoCard";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase/config";
 import { useAuthStore } from "@/lib/store/useAuthStore";
+import { useCartStore } from "@/lib/store/useCartStore";
 
 // Mock Product Data (Shared with shop page for consistency)
 const PRODUCTS = [

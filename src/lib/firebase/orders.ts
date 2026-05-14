@@ -19,6 +19,7 @@ export interface Order {
   color: string;
   location: string;
   createdAt: Timestamp;
+  reward?: number;
 }
 
 export function subscribeToUserOrders(userId: string, callback: (orders: Order[]) => void) {

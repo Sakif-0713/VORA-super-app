@@ -1,3 +1,5 @@
+"use client";
+
 import { BentoCard } from "@/components/ui/BentoCard";
 import { Filter, Search, ShoppingCart, Star } from "lucide-react";
 import Image from "next/image";
@@ -69,6 +71,20 @@ const PRODUCTS = [
 ];
 
 export default function ShopPage() {
+  const addItem = useCartStore(state => state.addItem);
+
+  const handleAddToCart = (e: React.MouseEvent, product: any) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addItem({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      reward: product.reward
+    });
+  };
+
   return (
     <div className="w-full flex flex-col gap-6 animate-in fade-in duration-700">
       

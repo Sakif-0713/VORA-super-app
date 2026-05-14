@@ -9,7 +9,6 @@ import { useCartStore } from '@/lib/store/useCartStore';
 
 export function Navbar() {
   const { theme, setTheme } = useTheme();
-  const mounted = useCartStore(state => state.items) && true; // Trigger reactive update
   const cartItems = useCartStore(state => state.items);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
@@ -93,7 +92,7 @@ export function Navbar() {
           onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
           className="w-9 h-9 rounded-full bg-glass border border-glass-border flex items-center justify-center hover:border-gold/50 transition-colors"
         >
-          {mounted && theme === 'dark' ? (
+          {isMounted && theme === 'dark' ? (
             <Sun className="w-4 h-4 text-gold" />
           ) : (
             <Moon className="w-4 h-4 text-muted" />

@@ -2,13 +2,57 @@
 
 import { BentoCard } from "@/components/ui/BentoCard";
 import { useCartStore } from "@/lib/store/useCartStore";
-import { ShoppingBag, Trash2, Plus, Minus, ArrowRight, CreditCard } from "lucide-react";
+import { ShoppingBag, Trash2, Plus, Minus, ArrowRight, CreditCard, Loader2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { db } from "@/lib/firebase/config";
+import { useAuthStore } from "@/lib/store/useAuthStore";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function CartPage() {
-  const { items, updateQuantity, removeItem, getTotalPrice, getTotalItems } = useCartStore();
+  const { items, updateQuantity, removeItem, getTotalPrice, getTotalItems, clearCart } = useCartStore();
+  const { user } = useAuthStore();
+  const router = useRouter();
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  const handleCheckout = async () => {
+    if (!user) {
+      router.push("/login");
+      return;
+    }
+
+    setIsProcessing(true);
+    try {
+      // Create orders for all items in the bag
+      const orderPromises = items.map(item => {
+        const orderData = {
+          userId: user.uid,
+          type: 'shop',
+          title: `${item.name} (${item.quantity}x)`,
+          status: "Order Placed",
+          progress: 5,
+          estimatedDelivery: "3-7 Business Days",
+          color: "bg-cyan",
+          location: "Central Hub",
+          createdAt: serverTimestamp(),
+          reward: item.reward * item.quantity
+        };
+        return addDoc(collection(db, "orders"), orderData);
+      });
+
+      await Promise.all(orderPromises);
+      clearCart();
+      router.push("/orders");
+    } catch (error) {
+      console.error("Checkout error:", error);
+      alert("Checkout failed. Please try again.");
+    } finally {
+      setIsProcessing(false);
+    }
+  };
 
   if (items.length === 0) {
     return (
@@ -122,9 +166,19 @@ export default function CartPage() {
               </div>
             </div>
 
-            <button className="w-full bg-gradient-to-r from-gold to-ember text-white font-bold py-4 rounded-2xl shadow-xl shadow-gold/20 hover:opacity-90 transition-all flex items-center justify-center gap-3 group">
-              <CreditCard className="w-5 h-5 group-hover:scale-110 transition-transform" />
-              Checkout Securely
+            <button 
+              onClick={handleCheckout}
+              disabled={isProcessing}
+              className="w-full bg-gradient-to-r from-gold to-ember text-white font-bold py-4 rounded-2xl shadow-xl shadow-gold/20 hover:opacity-90 transition-all flex items-center justify-center gap-3 group disabled:opacity-50"
+            >
+              {isProcessing ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : (
+                <>
+                  <CreditCard className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                  Checkout Securely
+                </>
+              )}
             </button>
 
             <div className="mt-6 flex flex-col gap-3">
