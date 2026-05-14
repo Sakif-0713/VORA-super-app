@@ -65,7 +65,7 @@ Follow these instructions to set up the VORA ecosystem locally.
 
 2. **Install dependencies:**
    ```bash
-   npm install
+   bun install
    ```
 
 3. **Environment Variables:**
@@ -85,12 +85,12 @@ Follow these instructions to set up the VORA ecosystem locally.
 
 4. **Run Database Migrations (Optional/If applicable):**
    ```bash
-   npx drizzle-kit push
+   bunx drizzle-kit push
    ```
 
 5. **Launch the Bazaar (Development Server):**
    ```bash
-   npm run dev
+   bun dev
    ```
    Open [http://localhost:3000](http://localhost:3000) to view the application.
 
