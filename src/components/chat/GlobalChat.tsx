@@ -20,11 +20,13 @@ export function GlobalChat() {
   const { user, userData } = useAuthStore();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputText, setInputText] = useState("");
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll to bottom when new messages arrive
+  // Auto-scroll to bottom internally when new messages arrive
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = scrollContainerRef.current.scrollHeight;
+    }
   }, [messages]);
 
   // Subscribe to RTDB messages
@@ -74,7 +76,10 @@ export function GlobalChat() {
       <div className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-background to-transparent z-10 pointer-events-none" />
       
       {/* Messages List */}
-      <div className="flex-1 overflow-y-auto pt-2 pb-24 px-1 flex flex-col gap-3 custom-scrollbar">
+      <div 
+        ref={scrollContainerRef}
+        className="flex-1 overflow-y-auto pt-2 pb-24 px-1 flex flex-col gap-3 custom-scrollbar"
+      >
         {messages.map((msg) => {
           const isMe = user?.uid === msg.senderId;
           const isGold = msg.privilegeTier === "gold";
@@ -149,7 +154,6 @@ export function GlobalChat() {
             </div>
           );
         })}
-        <div ref={messagesEndRef} />
       </div>
 
       {/* Input Area */}
