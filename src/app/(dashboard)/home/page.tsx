@@ -1,8 +1,8 @@
 import { BentoCard } from "@/components/ui/BentoCard";
-import { ShoppingBag, Cpu, Zap, Film, MessageCircle, Crown, Activity, ArrowRight, Sparkles, Package } from "lucide-react";
+import { ShoppingBag, Cpu, Zap, Film, Crown, Activity, ArrowRight, Sparkles, Package } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { GlobalChat } from "@/components/chat/GlobalChat";
+import { EcosystemConsole } from "@/components/home/EcosystemConsole";
 
 export default function HomePage() {
   return (
@@ -106,48 +106,48 @@ export default function HomePage() {
           </BentoCard>
         </Link>
 
-        {/* Global Chat (Wider) */}
+        {/* System Console Card */}
         <BentoCard delay={0.5} className="md:col-span-2 row-span-2 flex flex-col group p-4 md:p-5">
-          <div className="flex items-center gap-3 mb-4">
-            <MessageCircle className="w-5 h-5 text-muted" />
-            <h3 className="text-lg font-semibold tracking-tight">Global Chat</h3>
-            <span className="w-2 h-2 rounded-full bg-cyan animate-pulse ml-auto shadow-[0_0_8px_rgba(0,209,255,0.8)]"></span>
-          </div>
-          <GlobalChat />
+          <EcosystemConsole />
         </BentoCard>
 
         {/* Live Coin Ticker */}
-        <BentoCard delay={0.6} className="md:col-span-2 group">
-          <div className="flex items-center gap-3 mb-4">
-            <Activity className="w-5 h-5 text-muted" />
-            <h3 className="text-lg font-semibold tracking-tight">Live Market</h3>
-          </div>
-          <div className="flex items-center justify-between mt-4">
-            <div>
-              <p className="text-3xl md:text-4xl font-mono font-bold text-gold mb-1">$VORA</p>
-              <p className="text-cyan font-mono text-xs md:text-sm flex items-center gap-1">
-                <span className="inline-block w-2 h-2 bg-cyan rounded-full animate-pulse"></span>
-                +2.4% (24h)
-              </p>
+        <Link href="/market" className="md:col-span-2 block">
+          <BentoCard delay={0.6} className="h-full group hover:border-gold/50 cursor-pointer">
+            <div className="flex items-center gap-3 mb-4">
+              <Activity className="w-5 h-5 text-muted group-hover:text-gold transition-colors animate-pulse" />
+              <h3 className="text-lg font-semibold tracking-tight">Live Market</h3>
+              <span className="text-[10px] text-muted font-mono ml-auto group-hover:text-gold transition-colors flex items-center gap-1">Detailed Chart <ArrowRight className="w-3 h-3" /></span>
             </div>
-            <div className="text-right">
-              <p className="text-2xl md:text-3xl font-mono text-foreground mb-1">৳ 12.45</p>
-              <p className="text-muted font-mono text-xs md:text-sm">Vol: 1.2M</p>
+            <div className="flex items-center justify-between mt-4">
+              <div>
+                <p className="text-3xl md:text-4xl font-mono font-bold text-gold mb-1">$VORA</p>
+                <p className="text-cyan font-mono text-xs md:text-sm flex items-center gap-1">
+                  <span className="inline-block w-2 h-2 bg-cyan rounded-full animate-pulse"></span>
+                  +2.4% (24h)
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="text-2xl md:text-3xl font-mono text-foreground mb-1">৳ 12.45</p>
+                <p className="text-muted font-mono text-xs md:text-sm">Vol: 1.2M</p>
+              </div>
             </div>
-          </div>
-        </BentoCard>
+          </BentoCard>
+        </Link>
 
         {/* VIP Privileges */}
-        <BentoCard delay={0.7} className="md:col-span-1 group hover:border-gold/30">
-          <div className="flex items-center gap-3 mb-3">
-            <Crown className="w-5 h-5 text-gold" />
-            <h3 className="text-lg font-semibold tracking-tight text-gold">VIP Tiers</h3>
-          </div>
-          <p className="text-[10px] text-muted mb-2 tracking-tight">450 pts to Gold Tier</p>
-          <div className="h-1.5 w-full bg-foreground/5 border border-glass-border rounded-full overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-ember to-gold w-3/4 rounded-full relative" />
-          </div>
-        </BentoCard>
+        <Link href="/vip" className="md:col-span-1 block">
+          <BentoCard delay={0.7} className="h-full group hover:border-gold/50 cursor-pointer">
+            <div className="flex items-center gap-3 mb-3">
+              <Crown className="w-5 h-5 text-gold group-hover:scale-110 transition-transform" />
+              <h3 className="text-lg font-semibold tracking-tight text-gold">VIP Tiers</h3>
+            </div>
+            <p className="text-[10px] text-muted mb-2 tracking-tight">450 pts to Gold Tier</p>
+            <div className="h-1.5 w-full bg-foreground/5 border border-glass-border rounded-full overflow-hidden">
+              <div className="h-full bg-gradient-to-r from-ember to-gold w-3/4 rounded-full relative animate-pulse" />
+            </div>
+          </BentoCard>
+        </Link>
 
         {/* My Orders / Tracking */}
         <Link href="/orders" className="md:col-span-1 block">

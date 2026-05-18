@@ -5,6 +5,7 @@ import { Filter, Search, ShoppingCart, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCartStore } from "@/lib/store/useCartStore";
+import { useSearchStore } from "@/lib/store/useSearchStore";
 
 // Mock Product Data
 const PRODUCTS = [
@@ -72,6 +73,7 @@ const PRODUCTS = [
 
 export default function ShopPage() {
   const addItem = useCartStore(state => state.addItem);
+  const openSearch = useSearchStore(state => state.openSearch);
 
   const handleAddToCart = (e: React.MouseEvent, product: any) => {
     e.preventDefault();
@@ -96,12 +98,16 @@ export default function ShopPage() {
         </div>
         
         <div className="flex gap-3 w-full md:w-auto">
-          <div className="relative flex-1 md:w-64">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
+          <div 
+            onClick={openSearch}
+            className="relative flex-1 md:w-64 cursor-pointer group"
+          >
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted group-hover:text-gold transition-colors" />
             <input 
               type="text" 
+              readOnly
               placeholder="Search the bazaar..." 
-              className="w-full bg-glass border border-glass-border rounded-xl py-2 pl-9 pr-4 text-sm focus:outline-none focus:border-gold/50 transition-colors"
+              className="w-full bg-glass border border-glass-border rounded-xl py-2 pl-9 pr-4 text-sm cursor-pointer focus:outline-none transition-colors placeholder:text-muted"
             />
           </div>
           <button className="p-2.5 bg-glass border border-glass-border hover:border-gold/50 rounded-xl transition-colors">

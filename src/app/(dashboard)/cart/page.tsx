@@ -97,7 +97,7 @@ export default function CartPage() {
               >
                 <BentoCard className="p-4 md:p-6 flex gap-4 md:gap-6 border-gold/10">
                   <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-2xl overflow-hidden bg-background shrink-0 border border-glass-border">
-                    <Image src={item.image} alt={item.name} fill className="object-cover" />
+                    <Image src={item.image} alt={item.name} fill sizes="(max-width: 768px) 100px, 128px" className="object-cover" />
                   </div>
                   
                   <div className="flex-1 flex flex-col justify-between py-1">

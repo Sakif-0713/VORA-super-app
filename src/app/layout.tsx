@@ -4,6 +4,8 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ClientInitializer } from "@/components/ClientInitializer";
 import { AppBackground } from "@/components/layout/AppBackground";
+import { VoraCopilot } from "@/components/ui/VoraCopilot";
+import { GlobalSearch } from "@/components/layout/GlobalSearch";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -23,6 +25,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "VORA Super App",
   description: "High-end e-commerce Super App featuring a Bazaar Noir aesthetic.",
+  appleWebApp: {
+    capable: true,
+    title: "VORA",
+    statusBarStyle: "black-translucent",
+  },
 };
 
 export default function RootLayout({
@@ -47,6 +54,8 @@ export default function RootLayout({
           <ClientInitializer>
             {children}
           </ClientInitializer>
+          <VoraCopilot />
+          <GlobalSearch />
         </ThemeProvider>
       </body>
     </html>

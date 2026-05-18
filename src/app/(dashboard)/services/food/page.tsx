@@ -37,6 +37,12 @@ const RESTAURANTS = [
 
 export default function FoodServicePage() {
   const [cart, setCart] = useState<any[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredRestaurants = RESTAURANTS.filter(rest => 
+    rest.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    rest.cuisine.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   return (
     <div className="w-full flex flex-col gap-8 animate-in fade-in duration-700">
@@ -53,6 +59,8 @@ export default function FoodServicePage() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
             <input 
               type="text" 
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search restaurants..." 
               className="w-full bg-glass border border-glass-border rounded-xl py-2 pl-9 pr-4 text-sm focus:outline-none focus:border-gold/50 transition-colors"
             />
@@ -69,6 +77,7 @@ export default function FoodServicePage() {
           src={RESTAURANTS[0].image}
           alt={RESTAURANTS[0].name}
           fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
           className="object-cover group-hover:scale-105 transition-transform duration-1000 opacity-60"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent" />
@@ -91,10 +100,10 @@ export default function FoodServicePage() {
 
       {/* Restaurant Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {RESTAURANTS.map((rest) => (
+        {filteredRestaurants.map((rest) => (
           <BentoCard key={rest.id} className="p-0 overflow-hidden group hover:border-gold/40 transition-colors cursor-pointer">
             <div className="relative aspect-video">
-              <Image src={rest.image} alt={rest.name} fill className="object-cover opacity-80 group-hover:opacity-100 transition-opacity" />
+              <Image src={rest.image} alt={rest.name} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover opacity-80 group-hover:opacity-100 transition-opacity" />
               <div className="absolute top-3 right-3 bg-background/80 backdrop-blur-md px-2 py-1 rounded-lg text-[10px] font-bold text-foreground flex items-center gap-1 border border-glass-border">
                 <Clock className="w-3 h-3 text-gold" />
                 {rest.time}

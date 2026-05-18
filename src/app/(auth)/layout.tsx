@@ -12,6 +12,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             src="/images/hero-banner.png" 
             alt="VORA Universe" 
             fill 
+            sizes="50vw"
             className="object-cover opacity-20 dark:opacity-30"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/90" />

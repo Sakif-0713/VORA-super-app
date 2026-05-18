@@ -6,7 +6,7 @@ import { ArrowLeft, ShoppingCart, Star, ShieldCheck, Truck, RefreshCw, Loader2, 
 import Link from "next/link";
 import Image from "next/image";
 import { BentoCard } from "@/components/ui/BentoCard";
-
+import { Product3DViewer } from "@/components/shop/Product3DViewer";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase/config";
 import { useAuthStore } from "@/lib/store/useAuthStore";
@@ -25,6 +25,7 @@ const PRODUCTS = [
     description: "The ultimate GPU for the VORA ecosystem. Experience unprecedented performance with the latest Blackwell architecture. Optimized for high-speed crypto mining and ultra-realistic 3D rendering.",
     image: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&q=80&w=800",
     inStock: true,
+    has3D: true,
     specs: {
       "VRAM": "32GB GDDR7",
       "Architecture": "Blackwell",
@@ -43,6 +44,7 @@ const PRODUCTS = [
     description: "Ultra-responsive mechanical switches with customizable RGB lighting and premium build quality.",
     image: "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&q=80&w=800",
     inStock: true,
+    has3D: false,
     specs: {
       "Switch Type": "Optical Blue",
       "Layout": "TKL (80%)",
@@ -60,6 +62,7 @@ export default function ProductDetailPage() {
   const addItem = useCartStore(state => state.addItem);
   const [isPurchasing, setIsPurchasing] = useState(false);
   const [addedToCart, setAddedToCart] = useState(false);
+  const [show3D, setShow3D] = useState(false);
   const id = params.id as string;
 
   const product = PRODUCTS.find(p => p.id === id) || PRODUCTS[0]; // Default to first for demo
@@ -123,27 +126,39 @@ export default function ProductDetailPage() {
         {/* Product Visuals */}
         <div className="flex flex-col gap-4">
           <BentoCard className="p-0 aspect-square relative overflow-hidden group border-gold/20">
-             <Image 
-                src={product.image}
-                alt={product.name}
-                fill
-                priority
-                className="object-cover transition-transform duration-1000 group-hover:scale-105"
-             />
-             <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent pointer-events-none" />
+             {show3D ? (
+               <Product3DViewer />
+             ) : (
+               <>
+                  <Image 
+                    src={product.image}
+                    alt={product.name}
+                    fill
+                    priority
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                  />
+                 <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent pointer-events-none" />
+               </>
+             )}
              
              {/* 3D Label Placeholder */}
-             <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-background/80 backdrop-blur-md border border-glass-border px-4 py-2 rounded-full text-xs font-bold text-gold shadow-xl flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-gold animate-ping" />
-                INTERACTIVE 3D VIEW ENABLED
-             </div>
+             {product.has3D && (
+               <button 
+                 onClick={() => setShow3D(!show3D)}
+                 className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-background/80 backdrop-blur-md border border-glass-border hover:border-gold/50 px-4 py-2 rounded-full text-xs font-bold text-gold shadow-xl flex items-center gap-2 transition-colors z-20"
+               >
+                  <span className={`w-2 h-2 rounded-full bg-gold ${show3D ? 'animate-none' : 'animate-ping'}`} />
+                  {show3D ? "EXIT 3D VIEW" : "ENTER 3D VIEW"}
+               </button>
+             )}
           </BentoCard>
           
           {/* Thumbnails Placeholder */}
           <div className="grid grid-cols-4 gap-4">
              {[1,2,3,4].map((i) => (
                <BentoCard key={i} className="p-0 aspect-square relative overflow-hidden cursor-pointer hover:border-gold/50 transition-colors">
-                  <Image src={product.image} alt="thumb" fill className="object-cover opacity-50 hover:opacity-100 transition-opacity" />
+                  <Image src={product.image} alt="thumb" fill sizes="100px" className="object-cover opacity-50 hover:opacity-100 transition-opacity" />
                </BentoCard>
              ))}
           </div>
