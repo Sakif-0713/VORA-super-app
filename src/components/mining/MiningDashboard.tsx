@@ -139,7 +139,7 @@ export function MiningDashboard() {
              <button 
                onClick={() => user && syncToCloud(user.uid)}
                disabled={!user || minedBalance < 0.001}
-               className="px-8 py-4 border border-glass-border bg-white/5 hover:bg-white/10 rounded-2xl text-foreground font-bold transition-all disabled:opacity-30"
+               className="px-8 py-4 border border-glass-border bg-glass hover:bg-glass-border/20 rounded-2xl text-foreground font-bold transition-all disabled:opacity-30"
              >
                Force Sync
              </button>

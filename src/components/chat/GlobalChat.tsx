@@ -325,7 +325,7 @@ export function GlobalChat() {
         setIsFullScreen(true);
         setIsFloating(false);
       }}
-      className="flex items-center justify-between px-4 py-3 bg-[#0d0d0f]/95 border-b border-glass-border/30 select-none cursor-grab active:cursor-grabbing shrink-0 rounded-t-2xl relative"
+      className="flex items-center justify-between px-4 py-3 bg-background/95 border-b border-glass-border select-none cursor-grab active:cursor-grabbing shrink-0 rounded-t-2xl relative"
     >
       {/* VORA Cyberpunk Pulse Dot & Status */}
       <div className="flex items-center gap-2 z-10 shrink-0">
@@ -572,12 +572,12 @@ export function GlobalChat() {
               height: `${size.height}px`,
               transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
             }}
-            className="fixed top-0 left-0 z-[60] bg-[#0c0c0e]/98 border-2 border-gold/40 rounded-2xl shadow-[0_25px_65px_rgba(245,166,35,0.25)] backdrop-blur-3xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
+            className="fixed top-0 left-0 z-[60] bg-background/98 border-2 border-gold/40 rounded-2xl shadow-[0_25px_65px_rgba(245,166,35,0.25)] backdrop-blur-3xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
           >
             {renderFloatingHeader()}
             
             {/* GLOWING REAL-TIME STATUS STRIP */}
-            <div className="flex items-center justify-between text-[9px] font-mono text-muted/60 border-b border-glass-border/30 pb-2 pt-2 px-4 shrink-0 select-none bg-black/25">
+            <div className="flex items-center justify-between text-[9px] font-mono text-muted/60 border-b border-glass-border/30 pb-2 pt-2 px-4 shrink-0 select-none bg-glass">
               <div className="flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
                 <span className="text-emerald-400 font-bold">177 typing right now</span>
@@ -591,7 +591,7 @@ export function GlobalChat() {
             {renderMessageList()}
 
             {/* Input Area */}
-            <div className="absolute inset-x-0 bottom-0 pb-3 px-4 pt-6 bg-gradient-to-t from-[#0c0c0e] via-[#0c0c0e]/95 to-transparent z-10 flex items-end">
+            <div className="absolute inset-x-0 bottom-0 pb-3 px-4 pt-6 bg-gradient-to-t from-background via-background/95 to-transparent z-10 flex items-end">
               {renderInputForm()}
             </div>
 
@@ -621,7 +621,7 @@ export function GlobalChat() {
   // 2. Fullscreen Mode View
   if (isFullScreen) {
     return (
-      <div className="fixed inset-0 z-[60] bg-[#0a0a0c]/98 backdrop-blur-2xl p-6 md:p-8 flex flex-col w-full h-full animate-in fade-in duration-300">
+      <div className="fixed inset-0 z-[60] bg-background/98 backdrop-blur-2xl p-6 md:p-8 flex flex-col w-full h-full animate-in fade-in duration-300">
         {renderFullscreenHeader()}
         
         {/* GLOWING REAL-TIME STATUS STRIP */}
@@ -638,7 +638,7 @@ export function GlobalChat() {
 
         {renderMessageList()}
         
-        <div className="absolute inset-x-0 bottom-0 pb-4 px-4 pt-6 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/95 to-transparent z-10 flex items-end">
+        <div className="absolute inset-x-0 bottom-0 pb-4 px-4 pt-6 bg-gradient-to-t from-background via-background/95 to-transparent z-10 flex items-end">
           {renderInputForm()}
         </div>
       </div>

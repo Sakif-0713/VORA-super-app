@@ -5,7 +5,11 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Points, PointMaterial } from '@react-three/drei'
 import * as THREE from 'three'
 
-function ParticleField() {
+interface ParticleBackgroundProps {
+  isDark?: boolean;
+}
+
+function ParticleField({ isDark = true }: { isDark?: boolean }) {
   const ref = useRef<any>(null)
 
   // Generate random positions for 5000 particles
@@ -32,22 +36,23 @@ function ParticleField() {
       <Points ref={ref} positions={positions} stride={3} frustumCulled={false}>
         <PointMaterial
           transparent
-          color="#00f7ff"
-          size={0.05}
+          color={isDark ? "#00f7ff" : "#7000ff"}
+          size={isDark ? 0.05 : 0.04}
+          opacity={isDark ? 0.8 : 0.5}
           sizeAttenuation={true}
           depthWrite={false}
-          blending={THREE.AdditiveBlending}
+          blending={isDark ? THREE.AdditiveBlending : THREE.NormalBlending}
         />
       </Points>
     </group>
   )
 }
 
-export function ParticleBackground() {
+export function ParticleBackground({ isDark = true }: ParticleBackgroundProps) {
   return (
     <div className="absolute inset-0 z-0">
       <Canvas camera={{ position: [0, 0, 5] }}>
-        <ParticleField />
+        <ParticleField isDark={isDark} />
       </Canvas>
     </div>
   )

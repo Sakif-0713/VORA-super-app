@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  /* Gen-Z Vibrant Theme (Light & Bold) */
-  --background: rgba(243, 240, 255, 0.95); /* Pale Lavender (Semi-transparent) */
-  --foreground: #0A001F; /* Deep Indigo/Black */
+  /* Gen-Z Luminous Light Theme */
+  --background: #F6F5FD; /* Clean Luminous Off-White with subtle lavender hint */
+  --foreground: #0F0728; /* Deep Navy/Violet Black for ultra legibility */
   
-  --gold: #7000FF;      /* Deep Violet (Brand) */
-  --ember: #FF006E;     /* Neon Pink (Action) */
-  --cyan: #00D1FF;      /* Sky Cyan (Secondary) */
-  --glass: rgba(112, 0, 255, 0.04);
-  --glass-border: rgba(112, 0, 255, 0.1);
-  --text-muted: #5B4B8A;
+  --gold: #D97706;      /* Rich Amber Gold (Vibrant & High Contrast) */
+  --ember: #E11D48;     /* Vibrant Rose Pink */
+  --cyan: #0284C7;      /* Deep Sky Cyan (High Contrast on White) */
+  --glass: rgba(255, 255, 255, 0.88); /* Luminous White Glass Card */
+  --glass-border: rgba(112, 0, 255, 0.14); /* Subtle Crisp Glass Border */
+  --text-muted: #4B4365; /* Readable Muted Slate-Violet */
 }
 
 .dark {
@@ -18,10 +18,10 @@
   --background: rgba(10, 0, 31, 0.95); /* Deep Indigo (Semi-transparent) */
   --foreground: #F3F0FF;
   
-  --gold: #A259FF;      /* Lighter Violet for Dark Mode */
+  --gold: #F5A623;      /* Vibrant Gold for Dark Mode */
   --ember: #FF3385;     /* Lighter Pink */
-  --cyan: #33DBFF;
-  --glass: rgba(255, 255, 255, 0.05);
+  --cyan: #33DBFF;      /* Neon Cyan */
+  --glass: rgba(255, 255, 255, 0.05); /* Translucent Dark Glass Card */
   --glass-border: rgba(255, 255, 255, 0.1);
   --text-muted: #A196C2;
 }

@@ -17,6 +17,7 @@ VORA isn't just an app; it's a digital ecosystem. It bridges the gap between hig
 ### 🚀 Key Features
 
 - **The Bazaar (E-commerce Core):** A premium, real-time shop featuring high-end tech (RTX 5090s, Quantum Keyboards, Neural Links) and exclusive drops.
+- **VORA AI Copilot & Chat:** Intelligent AI assistant with voice commands, real-time chat, automated ecosystem recommendations, and floating copilot overlay.
 - **VORA Reels & Engagement:** An immersive, full-screen vertical video feed allowing users to earn VORA PTS for their watch time.
 - **VORA Rewards Engine:** Every action, engagement, and purchase earns you **VORA PTS**, synchronized live across the entire ecosystem.
 - **Quantum-Safe Cart:** A persistent, snappy shopping bag experience with instant secure checkout and dynamic price calculation.

@@ -35,8 +35,8 @@ export function AppBackground() {
       {/* Base Background Color */}
       <div className="absolute inset-0 bg-background transition-colors duration-700" />
       
-      {/* Dark Mode Background Image */}
-      {currentTheme === 'dark' && <ParticleBackground />}
+      {/* Background Particles Canvas */}
+      <ParticleBackground isDark={currentTheme === 'dark'} />
       <img
         src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2000&auto=format&fit=crop"
         alt=""

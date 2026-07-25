@@ -1,12 +1,26 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, MeshDistortMaterial, PerspectiveCamera, OrbitControls, Environment } from "@react-three/drei";
 import * as THREE from "three";
 
 function CoinMesh({ isMining }: { isMining: boolean }) {
   const meshRef = useRef<THREE.Mesh>(null);
+
+  const vShape = useMemo(() => {
+    const shape = new THREE.Shape();
+    // Modern bold "V" shape outline
+    shape.moveTo(-0.6, 0.8);      // Top-left
+    shape.lineTo(-0.25, 0.8);     // Inner top-left
+    shape.lineTo(0, 0.1);         // Inner bottom
+    shape.lineTo(0.25, 0.8);      // Inner top-right
+    shape.lineTo(0.6, 0.8);       // Top-right
+    shape.lineTo(0.15, -0.8);     // Bottom-right
+    shape.lineTo(-0.15, -0.8);    // Bottom-left
+    shape.closePath();
+    return shape;
+  }, []);
 
   useFrame((state, delta) => {
     if (!meshRef.current) return;
@@ -35,12 +49,12 @@ function CoinMesh({ isMining }: { isMining: boolean }) {
         
         {/* The "V" Logo on the coin */}
         <mesh position={[0, 0.16, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <ringGeometry args={[0.8, 1.2, 3]} />
+          <shapeGeometry args={[vShape]} />
           <meshStandardMaterial color="#000" metalness={1} roughness={0} />
         </mesh>
         
-        <mesh position={[0, -0.16, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <ringGeometry args={[0.8, 1.2, 3]} />
+        <mesh position={[0, -0.16, 0]} rotation={[Math.PI / 2, 0, Math.PI]}>
+          <shapeGeometry args={[vShape]} />
           <meshStandardMaterial color="#000" metalness={1} roughness={0} />
         </mesh>
       </mesh>
